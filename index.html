@@ -5,72 +5,160 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TenderLens — Mockup</title>
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;background:#F7F5EF;color:#14213D;line-height:1.5}
-header{background:#14213D;color:#F7F5EF;padding:16px}
-main{max-width:720px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;margin-bottom:16px}
-button{font:inherit;border:1px solid #14213D;background:#fff;color:#14213D;padding:10px 14px;border-radius:8px;cursor:pointer}
-nav button{flex:1}
-button[aria-current],.primary{background:#14213D;color:#fff}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
-.drop{border:2px dashed #E8A33D;text-align:center;padding:32px 16px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.badge{border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
-.ok{background:#d9f0df}.miss{background:#fbdcda}.warn{background:#fcebc4}
-small{color:#4A5568}
+:root{--bg:#0B1120;--panel:#141D33;--line:#26324F;--text:#EEF1F8;--mute:#9AA6C3;--gold:#F4B64C;--ok:#4ADE9A;--miss:#FF7A7A;--warn:#F4B64C;--paper:#F6F1E4;--ink:#1D2438}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.5;background:radial-gradient(700px 420px at 90% -5%,#2B2A55 0,transparent 70%),radial-gradient(600px 400px at -10% 30%,#10344A 0,transparent 70%),var(--bg);min-height:100vh}
+.wrap{max-width:1040px;margin:auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.lens{width:26px;height:26px;border:3px solid var(--gold);border-radius:50%;position:relative;box-shadow:0 0 18px #F4B64C66}
+.lens::after{content:"";position:absolute;width:11px;height:3px;background:var(--gold);right:-8px;bottom:-3px;transform:rotate(45deg);border-radius:2px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mute)}
+nav{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;margin:22px 0}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:10px 6px;border-radius:9px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+nav button[aria-current]{background:var(--gold);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+section{animation:in .35s ease}
 section[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:linear-gradient(160deg,#18223C,#121A2F);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-1px;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:18px;margin-bottom:4px}
+.mute{color:var(--mute);font-size:14px}
+.cta{border:0;background:var(--gold);color:var(--ink);font:700 15px system-ui,sans-serif;border-radius:12px;padding:13px 22px;cursor:pointer;margin-top:18px;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #F4B64C55}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:24px;position:relative;overflow:hidden;box-shadow:0 24px 50px #0007;font-family:Georgia,serif}
+.paper small{font-family:system-ui,sans-serif;opacity:.65}
+.bar{height:8px;background:#1D243822;border-radius:4px;margin:12px 0}
+mark{display:block;background:#F4B64C55;border-left:4px solid #D9921C;padding:7px 10px;margin:12px 0;font-size:14px;color:var(--ink)}
+.scan{position:absolute;left:0;right:0;top:-60px;height:60px;background:linear-gradient(transparent,#F4B64C66);border-bottom:2px solid #D9921C;animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{to{top:100%}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.summary{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;cursor:pointer;font:13px system-ui,sans-serif}
+.chips button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:var(--text);font:14px system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.item:hover{transform:translateX(4px)}
+.item.on{border-color:var(--gold);border-left-color:var(--c);background:#1E2A48}
+.tag{font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.ok{--c:var(--ok)}.miss{--c:var(--miss)}.warn{--c:var(--warn)}
+.sticky{position:sticky;top:16px}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:14px 0 18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .4s}
+.todo input{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.todo:has(input:checked){opacity:.55}
+.todo:has(input:checked) b{text-decoration:line-through}
+footer{margin-top:28px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.sticky{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scan{display:none}}
 </style>
 </head>
 <body>
-<header><h1>TenderLens</h1><div>Static mockup · all data below is fictional sample data</div></header>
-<main>
+<div class="wrap">
+<header>
+<div class="logo"><span class="lens"></span>TenderLens</div>
+<span class="pill">Static mockup · fictional sample data</span>
+</header>
 <nav>
-<button data-s="upload" aria-current="page">1. Upload</button>
-<button data-s="check">2. Checklist</button>
-<button data-s="missing">3. Missing</button>
+<button data-s="upload" aria-current="page">1 · Upload</button>
+<button data-s="check">2 · Checklist</button>
+<button data-s="missing">3 · Action plan</button>
 </nav>
 
-<section id="upload">
-<div class="card drop">
-<h2>Upload a tender document</h2>
-<p><small>PDF or scan, Bangla or English</small></p><br>
-<button class="primary" data-go="check">Open sample tender</button>
+<section id="upload" class="grid">
+<div>
+<h1>Read the tender.<br><em>Miss nothing.</em></h1>
+<p class="mute">A concept for turning long Bangla and English tender documents into a clear compliance checklist.</p>
+<button class="cta" data-go="check">Open the sample tender →</button>
+<div class="steps"><span class="pill">Requirements</span><span class="pill">Page references</span><span class="pill">Missing papers</span></div>
 </div>
-<div class="card"><b>What you get</b><p>Requirements, deadlines, page references and a list of missing papers.</p></div>
+<div class="paper" aria-label="Sample tender page">
+<div class="scan"></div>
+<small>SAMPLE TENDER · PAGE 4</small>
+<h2>Supply of Office Furniture</h2>
+<div class="bar"></div><div class="bar" style="width:80%"></div>
+<mark>The tenderer shall submit a valid trade licence.</mark>
+<div class="bar" style="width:90%"></div><div class="bar" style="width:65%"></div>
+<mark>দরপত্রদাতাকে হালনাগাদ টিআইএন সনদ জমা দিতে হবে।</mark>
+<div class="bar"></div><div class="bar" style="width:55%"></div>
+</div>
 </section>
 
 <section id="check" hidden>
-<div class="card"><h2>Supply of Office Furniture (sample)</h2><small>Closing: 24 December 2026, 12:00 PM</small><p id="score"></p></div>
+<div class="card summary">
+<div class="ring" id="ring"><b id="pct"></b></div>
+<div><h2>Supply of Office Furniture (sample)</h2><p class="mute">Closing: 24 December 2026, 12:00 PM</p><p class="mute" id="score"></p></div>
+</div>
+<div class="chips">
+<button data-f="all" aria-pressed="true">All</button>
+<button data-f="ok" aria-pressed="false">Ready</button>
+<button data-f="miss" aria-pressed="false">Missing</button>
+<button data-f="warn" aria-pressed="false">Expiring</button>
+</div>
+<div class="grid">
 <div id="list"></div>
-<button class="primary" data-go="missing">See what is missing</button>
+<div class="sticky">
+<div class="paper"><small id="page"></small><div class="bar" style="width:70%"></div><mark id="quote"></mark><div class="bar"></div><div class="bar" style="width:60%"></div><small>Tap a requirement to see its sample source.</small></div>
+<button class="cta" data-go="missing">Build action plan →</button>
+</div>
+</div>
 </section>
 
 <section id="missing" hidden>
-<div class="card"><h2>Action list</h2><small>Tick an item once you have arranged it.</small></div>
+<div class="card">
+<h2>Action plan</h2>
+<p class="mute" id="left"></p>
+<div class="meter"><i id="fill"></i></div>
 <div id="todo"></div>
-<div class="card" id="done" hidden><b>All sample actions are ticked.</b> Check each paper against the tender before submitting.</div>
+</div>
 </section>
-</main>
+
+<footer class="mute">Team DEBUG2 · Aethermind 2026 · UN SDG 8.2</footer>
+</div>
 <script>
 const items=[
-["Valid trade licence","Page 4","ok","Ready"],
-["TIN certificate","Page 4","ok","Ready"],
-["VAT registration (BIN)","Page 4","ok","Ready"],
-["Tender security","Page 6","miss","Missing"],
-["Similar work experience certificate","Page 5","miss","Missing"],
-["Bank solvency certificate","Page 7","warn","Expiring soon"]];
-const $=s=>document.querySelector(s);
-const row=([n,p,c,t])=>`<div class="card row"><div><b>${n}</b><br><small>${p} · sample reference</small></div><span class="badge ${c}">${t}</span></div>`;
-$("#list").innerHTML=items.map(row).join("");
-$("#score").textContent=items.filter(i=>i[2]==="ok").length+" of "+items.length+" requirements ready";
-$("#todo").innerHTML=items.filter(i=>i[2]!=="ok").map(([n,p])=>`<label class="card row"><span><b>${n}</b><br><small>${p}</small></span><input type="checkbox"></label>`).join("");
-$("#todo").onchange=()=>$("#done").hidden=[...document.querySelectorAll("#todo input")].some(x=>!x.checked);
-function show(id){
-document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);
-document.querySelectorAll("nav button").forEach(b=>b.dataset.s===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+["Valid trade licence",4,"ok","Ready","The tenderer shall submit a valid trade licence."],
+["TIN certificate",4,"ok","Ready","An updated TIN certificate shall be submitted."],
+["VAT registration (BIN)",4,"ok","Ready","A copy of VAT registration (BIN) is required."],
+["Tender security",6,"miss","Missing","Tender security shall be furnished with the tender."],
+["Similar work experience certificate",5,"miss","Missing","Evidence of similar supply experience shall be attached."],
+["Bank solvency certificate",7,"warn","Expiring soon","A recent bank solvency certificate shall be provided."]];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+$("#list").innerHTML=items.map(([n,p,c,t],i)=>`<button class="item ${c}" data-i="${i}"><span><b>${n}</b><br><span class="mute">Page ${p}</span></span><span class="tag">${t}</span></button>`).join("");
+const ready=items.filter(i=>i[2]==="ok").length,pct=Math.round(ready/items.length*100);
+$("#pct").textContent=pct+"%";$("#ring").style.setProperty("--p",pct);
+$("#score").textContent=ready+" of "+items.length+" requirements ready";
+function pick(i){
+$("#page").textContent="SAMPLE SOURCE · PAGE "+items[i][1];
+$("#quote").textContent=items[i][4];
+all(".item[data-i]").forEach(b=>b.classList.toggle("on",b.dataset.i==i));
 }
-document.querySelectorAll("[data-s],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.s||b.dataset.go));
+all(".item[data-i]").forEach(b=>b.onclick=()=>pick(b.dataset.i));
+pick(0);
+all("[data-f]").forEach(f=>f.onclick=()=>{
+all("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===f));
+all(".item[data-i]").forEach(b=>b.style.display=f.dataset.f==="all"||b.classList.contains(f.dataset.f)?"":"none");
+const first=all(".item[data-i]").find(b=>b.style.display!=="none");if(first)pick(first.dataset.i);
+});
+const open=items.filter(i=>i[2]!=="ok");
+$("#todo").innerHTML=open.map(([n,p,c,t])=>`<label class="item todo ${c}"><span><b>${n}</b><br><span class="mute">Page ${p} · ${t}</span></span><input type="checkbox"></label>`).join("");
+function progress(){
+const done=all("#todo input:checked").length;
+$("#fill").style.width=done/open.length*100+"%";
+$("#left").textContent=done===open.length?"All sample actions ticked. Check each paper against the tender before submitting.":done+" of "+open.length+" actions done";
+}
+$("#todo").onchange=progress;progress();
+function show(id){
+all("section").forEach(s=>s.hidden=s.id!==id);
+all("nav button").forEach(b=>b.dataset.s===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+scrollTo(0,0);
+}
+all("[data-s],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.s||b.dataset.go));
 </script>
 </body>
 </html>
