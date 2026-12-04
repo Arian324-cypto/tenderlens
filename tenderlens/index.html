@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TenderLens — Mockup</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#F7F5EF;color:#14213D;line-height:1.5}
+header{background:#14213D;color:#F7F5EF;padding:16px}
+main{max-width:720px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;margin-bottom:16px}
+button{font:inherit;border:1px solid #14213D;background:#fff;color:#14213D;padding:10px 14px;border-radius:8px;cursor:pointer}
+nav button{flex:1}
+button[aria-current],.primary{background:#14213D;color:#fff}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.drop{border:2px dashed #E8A33D;text-align:center;padding:32px 16px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.badge{border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.ok{background:#d9f0df}.miss{background:#fbdcda}.warn{background:#fcebc4}
+small{color:#4A5568}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1>TenderLens</h1><div>Static mockup · all data below is fictional sample data</div></header>
+<main>
+<nav>
+<button data-s="upload" aria-current="page">1. Upload</button>
+<button data-s="check">2. Checklist</button>
+<button data-s="missing">3. Missing</button>
+</nav>
+
+<section id="upload">
+<div class="card drop">
+<h2>Upload a tender document</h2>
+<p><small>PDF or scan, Bangla or English</small></p><br>
+<button class="primary" data-go="check">Open sample tender</button>
+</div>
+<div class="card"><b>What you get</b><p>Requirements, deadlines, page references and a list of missing papers.</p></div>
+</section>
+
+<section id="check" hidden>
+<div class="card"><h2>Supply of Office Furniture (sample)</h2><small>Closing: 24 December 2026, 12:00 PM</small><p id="score"></p></div>
+<div id="list"></div>
+<button class="primary" data-go="missing">See what is missing</button>
+</section>
+
+<section id="missing" hidden>
+<div class="card"><h2>Action list</h2><small>Tick an item once you have arranged it.</small></div>
+<div id="todo"></div>
+<div class="card" id="done" hidden><b>All sample actions are ticked.</b> Check each paper against the tender before submitting.</div>
+</section>
+</main>
+<script>
+const items=[
+["Valid trade licence","Page 4","ok","Ready"],
+["TIN certificate","Page 4","ok","Ready"],
+["VAT registration (BIN)","Page 4","ok","Ready"],
+["Tender security","Page 6","miss","Missing"],
+["Similar work experience certificate","Page 5","miss","Missing"],
+["Bank solvency certificate","Page 7","warn","Expiring soon"]];
+const $=s=>document.querySelector(s);
+const row=([n,p,c,t])=>`<div class="card row"><div><b>${n}</b><br><small>${p} · sample reference</small></div><span class="badge ${c}">${t}</span></div>`;
+$("#list").innerHTML=items.map(row).join("");
+$("#score").textContent=items.filter(i=>i[2]==="ok").length+" of "+items.length+" requirements ready";
+$("#todo").innerHTML=items.filter(i=>i[2]!=="ok").map(([n,p])=>`<label class="card row"><span><b>${n}</b><br><small>${p}</small></span><input type="checkbox"></label>`).join("");
+$("#todo").onchange=()=>$("#done").hidden=[...document.querySelectorAll("#todo input")].some(x=>!x.checked);
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);
+document.querySelectorAll("nav button").forEach(b=>b.dataset.s===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+}
+document.querySelectorAll("[data-s],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.s||b.dataset.go));
+</script>
+</body>
+</html>
