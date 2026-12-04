@@ -1,7 +1,10 @@
 # TenderLens
 
 AI-powered tender and compliance automation (planned). Team DEBUG2, Aethermind 2026, Industry and Enterprise Automation. UN SDG target 8.2.
-
+## TEAM DEBUG2
+Mohammad Arian Sunbeam Dip(Team Leader),CSE,East Delta UNiversity
+Muhammad Imran Sami,CSE,East Delta UNiversity
+Tajun Pasha,CSE,East Delta UNiversity
 ## Round 1 status
 This repository holds only a **static frontend mockup** and documentation. There is no backend, database, API or AI code. All data in the mockup is fictional.
 
